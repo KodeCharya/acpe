@@ -1,0 +1,8 @@
+# workload candidate threads tile geometric_mean_ns
+matmul par_avx2_t256 4 256 189686
+reduce avx2 1 0 577789
+transpose blocked_avx2_t16 1 16 41123.1
+sort par_radix_4t 4 0 9.4957e+06
+conv par_avx2_4t 4 0 1.32733e+06
+stencil avx2 1 0 79703.3
+copy memcpy 1 0 1.37395e+06

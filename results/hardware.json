@@ -1,0 +1,15 @@
+{
+  "vendor": "GenuineIntel",
+  "model": "Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz",
+  "family": 6, "model_id": 94, "stepping": 3,
+  "physical_cores": 4, "logical_cores": 4,
+  "cache_bytes": {"l1d": 32768, "l1i": 32768, "l2": 262144, "l3": 6291456, "line": 64},
+  "isa": {"sse2": true, "sse4.2": true, "avx": true, "avx2": true, "fma": true, "os_avx_state": true},
+  "ram_total_kb": 7503308, "ram_available_kb": 4168288, "page_size": 4096,
+  "compiler": "GCC 15.2.0", "cxx_std": "C++20",
+  "build_type": "Release",
+  "build_flags": " -O3 -DNDEBUG",
+  "governor": "powersave", "cpu_max_mhz": 3600, "cpu_cur_mhz": 3324.62,
+  "kernel": "7.0.0-43-generic", "timestamp": "2026-11-16T12:14:59+0530",
+  "perf_counters_available": false
+}

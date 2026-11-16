@@ -1,0 +1,11 @@
+CPU vendor/model : GenuineIntel / Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz
+Family/Model/Step: 6/94/3
+Cores            : 4 physical, 4 logical
+L1d/L1i/L2/L3    : 32.00 KiB / 32.00 KiB / 256.00 KiB / 6.00 MiB (line 64B)
+ISA              : sse2=1 sse4.2=1 avx=1 avx2=1 fma=1
+RAM total/avail  : 7.16 GiB / 3.98 GiB
+Compiler         : GCC 15.2.0 (C++20)
+Build            : Release [ -O3 -DNDEBUG]
+Governor / MHz   : powersave / max 3600, cur 3324.62
+Kernel           : 7.0.0-43-generic
+Timestamp        : 2026-11-16T12:14:59+0530

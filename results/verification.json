@@ -1,0 +1,145 @@
+{
+  "overall_pass": false,
+  "checks_passed": 24,
+  "checks_total": 25,
+  "checks": [
+    {
+      "check": "required_outputs",
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "raw_files_present",
+      "pass": true,
+      "detail": "13 csv files"
+    },
+    {
+      "check": "raw_schema",
+      "pass": true,
+      "detail": "bad headers: []"
+    },
+    {
+      "check": "raw_row_integrity",
+      "pass": true,
+      "detail": "0 bad rows (first 3: [])"
+    },
+    {
+      "check": "raw_round_coverage",
+      "pass": true,
+      "detail": "0 incomplete groups (first 3: [])"
+    },
+    {
+      "check": "memory_limit_1gb",
+      "pass": true,
+      "detail": "max peak RSS 778.9 MiB < 1024 MiB"
+    },
+    {
+      "check": "numerical_tolerances",
+      "pass": true,
+      "detail": "conv:2.32e-07<=1e-04; copy:0.00e+00<=0e+00; matmul:9.94e-07<=3e-04; reduce:1.65e-13<=1e-09; sort:0.00e+00<=0e+00; stencil:1.09e-07<=1e-05; transpose:0.00e+00<=0e+00"
+    },
+    {
+      "check": "all_measurements_valid",
+      "pass": true,
+      "detail": "0 invalid/corrupt rows"
+    },
+    {
+      "check": "kernel_tests_build",
+      "pass": true,
+      "detail": "exit=0, tail=1128 checks, 0 failures"
+    },
+    {
+      "check": "kernel_tests_build-asan",
+      "pass": true,
+      "detail": "exit=0, tail=1128 checks, 0 failures"
+    },
+    {
+      "check": "train_eval_disjoint",
+      "pass": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "check": "model_file_valid",
+      "pass": true,
+      "detail": "7490 bytes"
+    },
+    {
+      "check": "best_fixed_present",
+      "pass": true,
+      "detail": "7 workloads"
+    },
+    {
+      "check": "adaptive_cases_complete",
+      "pass": true,
+      "detail": "3 strategies, 28 problems"
+    },
+    {
+      "check": "H4_verdict_matches_raw",
+      "pass": true,
+      "detail": "recomputed linreg=0.9700x CI[0.9200,1.0159] -> inconclusive; claimed inconclusive"
+    },
+    {
+      "check": "H1_verdict_matches_raw",
+      "pass": true,
+      "detail": "recomputed 1.6827x CI[0.8700,3.3373] -> inconclusive; claimed inconclusive"
+    },
+    {
+      "check": "H2_verdict_matches_raw",
+      "pass": true,
+      "detail": "recomputed 2.1379x CI[1.5861,2.9291] -> accepted; claimed accepted"
+    },
+    {
+      "check": "H3_verdict_matches_raw",
+      "pass": true,
+      "detail": "recomputed 13 >=1.2x cases, crossovers=[('transpose', 512), ('copy', 1048576), ('matmul', 96), ('sort', 1000000), ('conv', 100000)] -> accepted; claimed accepted"
+    },
+    {
+      "check": "H5_verdict_matches_raw",
+      "pass": true,
+      "detail": "max median selection 1202 ns, max median fraction 0.1886% -> inconclusive; claimed inconclusive"
+    },
+    {
+      "check": "H6_verdict_matches_raw",
+      "pass": true,
+      "detail": "level 512 MB: median CV fixed=0.1314, rule=0.1156 -> accepted; claimed accepted"
+    },
+    {
+      "check": "model_predictions_recorded",
+      "pass": true,
+      "detail": "linreg:100%, tree:100%"
+    },
+    {
+      "check": "repeatability_recomputed",
+      "pass": false,
+      "detail": "212 cases, 73.6% within 10%, claimed 73.6%"
+    },
+    {
+      "check": "summary_matches_raw_medians",
+      "pass": true,
+      "detail": "0 mismatches (first 3: [])"
+    },
+    {
+      "check": "mandatory_experiments_present",
+      "pass": true,
+      "detail": "missing/small=[]"
+    },
+    {
+      "check": "report_exists_and_consistent",
+      "pass": true,
+      "detail": "7019 bytes, verdicts present=True"
+    }
+  ],
+  "recomputed": {
+    "E5_best_strategy": "linreg",
+    "E5_best_geomean": 0.9700440335004822,
+    "H1_geomean": 1.6826842099375567,
+    "H2_geomean": 2.1378982340870913,
+    "E8_max_cv": {
+      "fixed": 0.13135212746893288,
+      "rule": 0.11561586529789712
+    },
+    "E10_fraction_within_10pct": 0.7358490566037735,
+    "max_peak_rss_kb": 797544
+  },
+  "timestamp": "2026-11-16T12:40:29"
+}

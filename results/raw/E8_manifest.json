@@ -1,0 +1,32 @@
+{
+  "experiment": "E8",
+  "description": "Controlled memory pressure: ballast allocation + one streaming reader thread.",
+  "session": "exp",
+  "timestamp": "2026-11-16T12:40:18+0530",
+  "seed": 20261116, "reps": 15, "warmup": 3, "target_ns_per_rep": 1.5e+06, "max_inner": 256,
+  "hardware": {"model": "Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz", "physical_cores": 4, "logical_cores": 4, "l1d": 32768, "l2": 262144, "l3": 6291456, "avx2": true, "compiler": "GCC 15.2.0", "build_flags": " -O3 -DNDEBUG"},
+  "environment": {"loadavg": "2.67 1.89 1.36 1/949 12248", "cpu_cur_mhz": 3299.44, "ram_available_kb": 3988276},
+  "independent_variables": ["workload", "input_size", "kernel_variant", "thread_count", "tile_size", "memory_pressure"],
+  "dependent_variables": ["wall_time_ns", "median_ns", "p95_ns", "stddev_ns", "throughput", "peak_rss_kb", "max_rel_error", "selection_ns"],
+  "problems": [
+    {"label": "matmul_n512", "workload": "matmul", "n": 512, "m": 512, "k": 512},
+    {"label": "transpose_n1536", "workload": "transpose", "n": 1536, "m": 1536, "k": 1536},
+    {"label": "conv_n14000000", "workload": "conv", "n": 14000000, "m": 14000000, "k": 14000000},
+    {"label": "reduce_n16000000", "workload": "reduce", "n": 16000000, "m": 16000000, "k": 16000000},
+    {"label": "copy_bytes104857600", "workload": "copy", "n": 104857600, "m": 104857600, "k": 104857600}
+  ],
+  "candidates": [
+    {"workload": "matmul", "id": "fixed/par_avx2_t256", "threads": 4, "tile": 256, "simd": true, "blocked": true, "parallel": true},
+    {"workload": "matmul", "id": "rule/par_avx2_t128", "threads": 4, "tile": 128, "simd": true, "blocked": true, "parallel": true},
+    {"workload": "transpose", "id": "fixed/blocked_avx2_t16", "threads": 1, "tile": 16, "simd": true, "blocked": true, "parallel": false},
+    {"workload": "transpose", "id": "rule/par_avx2_t32_4t", "threads": 4, "tile": 32, "simd": true, "blocked": true, "parallel": true},
+    {"workload": "conv", "id": "fixed/par_avx2_4t", "threads": 4, "tile": 0, "simd": true, "blocked": false, "parallel": true},
+    {"workload": "conv", "id": "rule/par_avx2_4t", "threads": 4, "tile": 0, "simd": true, "blocked": false, "parallel": true},
+    {"workload": "reduce", "id": "fixed/avx2", "threads": 1, "tile": 0, "simd": true, "blocked": false, "parallel": false},
+    {"workload": "reduce", "id": "rule/par_avx2_4t", "threads": 4, "tile": 0, "simd": true, "blocked": false, "parallel": true},
+    {"workload": "copy", "id": "fixed/memcpy", "threads": 1, "tile": 0, "simd": false, "blocked": false, "parallel": false},
+    {"workload": "copy", "id": "rule/par_avx2_4t", "threads": 4, "tile": 0, "simd": true, "blocked": false, "parallel": true}
+  ],
+  "notes": {"pressure_levels":[{"level_mb":0,"ballast_mb":0,"pressure_thread":true,"rows":150},{"level_mb":256,"ballast_mb":256,"pressure_thread":true,"rows":150},{"level_mb":512,"ballast_mb":512,"pressure_thread":true,"rows":150}]},
+  "perf_counters": "unavailable (perf not installed, perf_event_paranoid=4)"
+}
